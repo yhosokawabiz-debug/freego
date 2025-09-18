@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>フリーゴー案件スキーム図</title>
+    <style>
+        body {
+            font-family: 'Hiragino Sans', 'Yu Gothic', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.2em;
+            font-weight: bold;
+        }
+        
+        .stats {
+            background: #3498db;
+            color: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .scheme-section {
+            margin-bottom: 40px;
+            border: 2px solid #ddd;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .scheme-header {
+            padding: 20px;
+            font-size: 1.4em;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .current-scheme .scheme-header {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+        }
+        
+        .proposed-scheme .scheme-header {
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+        }
+        
+        .future-scheme .scheme-header {
+            background: linear-gradient(135deg, #8e44ad 0%, #9b59b6 100%);
+        }
+        
+        .flow-container {
+            padding: 25px;
+            background: #f8f9fa;
+        }
+        
+        .flow-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .store-group, .depot, .airport, .condition {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            border: 2px solid #ecf0f1;
+            transition: transform 0.3s ease;
+        }
+        
+        .store-group:hover, .depot:hover, .airport:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+        
+        .store-group {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .depot {
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            color: white;
+            flex: 1;
+            min-width: 180px;
+        }
+        
+        .airport {
+            background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);
+            color: white;
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .arrow {
+            font-size: 2em;
+            color: #34495e;
+            font-weight: bold;
+        }
+        
+        .time-badge {
+            background: #e74c3c;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+            display: inline-block;
+            margin: 5px 0;
+        }
+        
+        .condition {
+            background: #ecf0f1;
+            border-left: 5px solid #3498db;
+            margin: 10px 0;
+        }
+        
+        .condition h4 {
+            margin: 0 0 10px 0;
+            color: #2c3e50;
+        }
+        
+        .issue {
+            background: #fff5f5;
+            border-left: 5px solid #e74c3c;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .proposal {
+            background: #f0fff4;
+            border-left: 5px solid #27ae60;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .store-list {
+            font-size: 0.9em;
+            margin: 5px 0;
+        }
+        
+        .volume-info {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .future-expansion {
+            background: #f3e5f5;
+            border: 1px solid #d1c4e9;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        .comparison-table th,
+        .comparison-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        .comparison-table th {
+            background: #34495e;
+            color: white;
+        }
+        
+        .comparison-table tr:nth-child(even) {
+            background: #f2f2f2;
+        }
+        
+        @media (max-width: 768px) {
+            .flow-row {
+                flex-direction: column;
+            }
+            
+            .arrow {
+                transform: rotate(90deg);
+            }
+            
+            .content {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>フリーゴー案件スキーム図</h1>
+            <div class="stats">
+                <strong>予想取扱量：東京5店舗 1,200件/日 → 東西合計 2,500件/日</strong>
+            </div>
+        </div>
+        
+        <div class="content">
+            <!-- 現在のエコ配スキーム -->
+            <div class="scheme-section current-scheme">
+                <div class="scheme-header">
+                    🚛 現在のエコ配スキーム
+                </div>
+                <div class="flow-container">
+                    <div class="flow-row">
+                        <div class="store-group">
+                            <h3>ドンキホーテ都心5店舗</h3>
+                            <div class="store-list">
+                                • 渋谷本店<br>
+                                • 銀座本館<br>
+                                • 浅草店<br>
+                                • 新宿店<br>
+                                • 新宿東南口別館
+                            </div>
+                            <div class="time-badge">①10:00集荷</div>
+                            <div class="time-badge">②18:00集荷</div>
+                        </div>
+                        <div class="arrow">→</div>
+                        <div class="depot">
+                            <h3>エコ配デポ</h3>
+                            <p><strong>A. 大田区久ヶ原デポ</strong><br>
+                            日本空港ロジテム幹線<br>
+                            <span class="time-badge">8:00出発</span></p>
+                            <p><strong>B. 東葛西デポ</strong><br>
+                            千葉通商幹線<br>
+                            <span class="time-badge">8:00出発</span></p>
+                        </div>
+                        <div class="arrow">→</div>
+                        <div class="airport">
+                            <h3>空港納品</h3>
+                            <p><strong>羽田空港</strong><br>
+                            ソラドンキ<br>
+                            <span class="time-badge">14:00-15:00納品</span></p>
+                            <p><strong>成田空港</strong><br>
+                            JAL ABC<br>
+                            <span class="time-badge">18:00まで納品</span></p>
+                        </div>
+                    </div>
+                    
+                    <div class="condition">
+                        <h4>📋 ユーザー荷物受付条件</h4>
+                        <p>• フライトまで50時間以上必要<br>
+                        • フライト4時間前から引き渡し可能<br>
+                        • ソラドンキ営業時間：9:00〜22:50<br>
+                        <strong>⇒ 基本的に受付から2日後引き渡し</strong></p>
+                    </div>
+                    
+                    <div class="issue">
+                        <h4>⚠️ 現在の課題</h4>
+                        <p>• エコ配は日祝集荷不可<br>
+                        • 土曜日②集荷時間：16:00（平日18:00から変更）<br>
+                        <strong>⇒ 土日祝の運用に課題あり</strong></p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 佐川への提案スキーム -->
+            <div class="scheme-section proposed-scheme">
+                <div class="scheme-header">
+                    🚚 佐川への提案スキーム
+                </div>
+                <div class="flow-container">
+                    <div class="flow-row">
+                        <div class="store-group">
+                            <h3>ドンキホーテ都心5店舗</h3>
+                            <div class="store-list">同左5店舗</div>
+                            <div class="time-badge">随時集荷（20-30個ずつ）</div>
+                            <div class="time-badge">夜間・深夜対応</div>
+                        </div>
+                        <div class="arrow">→</div>
+                        <div class="depot">
+                            <h3>佐川倉庫</h3>
+                            <p><strong>一括管理</strong><br>
+                            • 集荷<br>
+                            • 一時保管<br>
+                            • 各空港納品</p>
+                            <div class="time-badge">土日祝対応可</div>
+                        </div>
+                        <div class="arrow">→</div>
+                        <div class="airport">
+                            <h3>空港納品</h3>
+                            <p><strong>羽田・成田・関空</strong><br>
+                            各カウンターへ<br>
+                            フライト前日納品</p>
+                        </div>
+                    </div>
+                    
+                    <div class="proposal">
+                        <h4>💡 佐川への提案条件</h4>
+                        <p><strong>①</strong> エコ配単価590円と同等<br>
+                        <strong>②</strong> 集荷→保管→納品まで一括対応<br>
+                        <strong>③</strong> 店舗ストックヤード不足対応（まめな集荷）</p>
+                    </div>
+                    
+                    <table class="comparison-table">
+                        <tr>
+                            <th>項目</th>
+                            <th>エコ配（現在）</th>
+                            <th>佐川（提案）</th>
+                        </tr>
+                        <tr>
+                            <td>集荷頻度</td>
+                            <td>1日2回固定</td>
+                            <td>随時・まめな集荷</td>
+                        </tr>
+                        <tr>
+                            <td>土日祝対応</td>
+                            <td>×（課題）</td>
+                            <td>○（対応可能）</td>
+                        </tr>
+                        <tr>
+                            <td>一時保管</td>
+                            <td>－</td>
+                            <td>○（一括管理）</td>
+                        </tr>
+                        <tr>
+                            <td>単価</td>
+                            <td>590円</td>
+                            <td>同等希望</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- 将来展開スキーム -->
+            <div class="scheme-section future-scheme">
+                <div class="scheme-header">
+                    🌟 将来展開スキーム
+                </div>
+                <div class="flow-container">
+                    <div class="volume-info">
+                        <h4>📊 取扱量予測</h4>
+                        <p><strong>現在：</strong>東京5店舗 1,200件/日<br>
+                        <strong>年内：</strong>大阪5店舗追加 → 東西合計2,500件/日<br>
+                        <small>※大阪道頓堀店は東京よりインバウンド多数</small></p>
+                    </div>
+                    
+                    <div class="future-expansion">
+                        <h4>🎯 エリア展開計画</h4>
+                        
+                        <h5>【大阪エリア（年内開始）】</h5>
+                        <p><strong>大阪ドンキ5店舗</strong> → <strong>関空・羽田・成田</strong><br>
+                        • 関空：コウノイケ + その他カウンター<br>
+                        • 羽田・成田：既存ルート活用</p>
+                        
+                        <h5>【潜在顧客（将来）】</h5>
+                        <p><strong>ドラッグストア系：</strong>スギ薬局、マツモトキヨシ<br>
+                        <strong>アパレル系：</strong>ユニクロ<br>
+                        <strong>テーマパーク系：</strong>TDL・TDS・USJ<br>
+                        <small>※テーマパーク系は深夜集荷が必要</small></p>
+                        
+                        <h5>【配送先空港・カウンター】</h5>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin: 15px 0;">
+                            <div class="airport" style="margin: 0;">
+                                <h4>羽田空港</h4>
+                                <p>• ソラドンキ<br>• JAL ABC</p>
+                            </div>
+                            <div class="airport" style="margin: 0;">
+                                <h4>成田空港</h4>
+                                <p>• JAL ABC（T1・T2）</p>
+                            </div>
+                            <div class="airport" style="margin: 0;">
+                                <h4>関西国際空港</h4>
+                                <p>• コウノイケ<br>• その他カウンター</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="proposal">
+                        <h4>🚀 佐川一括管理の優位性</h4>
+                        <p>• 全国展開への対応力<br>
+                        • 複数空港への配送網<br>
+                        • 大容量処理能力<br>
+                        • 土日祝・深夜対応<br>
+                        • 一時保管機能<br>
+                        <strong>⇒ スケールアップに最適</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
